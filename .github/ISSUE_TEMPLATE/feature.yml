@@ -1,0 +1,26 @@
+name: Feature request
+description: Suggest an improvement to a workflow or developer experience.
+body:
+  - type: markdown
+    attributes:
+      value: |
+        This issue is public. Use fictional examples and omit private information.
+  - type: textarea
+    id: workflow
+    attributes:
+      label: What are you trying to do?
+      description: Describe who needs this and where the current workflow falls short.
+    validations:
+      required: true
+  - type: textarea
+    id: outcome
+    attributes:
+      label: What would a successful outcome look like?
+      description: A concrete example helps us understand when the change is complete.
+    validations:
+      required: true
+  - type: textarea
+    id: alternatives
+    attributes:
+      label: Workarounds or alternatives
+      description: What have you tried, and what limitations remain?

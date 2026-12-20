@@ -1,32 +1,30 @@
 # Suitemod
 
-We build modular open-source enterprise software. Our goal is to help teams
-deliver applications faster, adapt workflows to their organization and add
-modules as they grow. Today we work with PHP, Laravel and Filament.
+Open-source building blocks for modular enterprise applications. Our current work combines Rust, React and TypeScript. Start with a single library or run a working application that brings them together.
 
-## Released packages
+[Try a Rust module](https://github.com/opensuitemod/suitemod-platform#run-the-demo) · [Explore the React demos](https://github.com/opensuitemod/suitemod-ui#see-the-components-in-action) · [Check your own project](https://github.com/opensuitemod/suitemod-quality#check-your-own-project)
 
-You can use each package independently in an existing project.
+## Choose a starting point
 
-| Package | What you can do | Start here |
+| Project | What you can do | Get started |
 | --- | --- | --- |
-| [Filament Guidance](https://github.com/opensuitemod/suitemod-filament-guidance) | Give users contextual help, interactive tours, checklists and release notes. Check for missing instructions in CI. | [Try the demo](https://github.com/opensuitemod/suitemod-filament-guidance/blob/v1.0.0/docs/index.md#try-it-locally) |
-| [Platform](https://github.com/opensuitemod/suitemod-platform) | Share users, manage permissions and activate applications in Laravel. Trace access in the optional Filament panel. | [Try Inventory](https://github.com/opensuitemod/suitemod-platform/blob/v1.0.0/docs/applications.md) |
-| [PHP Quality](https://github.com/opensuitemod/suitemod-php-quality) | Review coverage gaps, slow tests and surviving mutations alongside PHPStan and SonarQube reports. | [Review a test suite](https://github.com/opensuitemod/suitemod-php-quality/blob/v1.1.0/docs/review.md) |
-| [PHP Runtime](https://github.com/opensuitemod/suitemod-php-runtime) | Develop with Composer, serve Laravel with PHP-FPM and Nginx, and install applications with Compose and optional HTTPS. | [Try the development image](https://github.com/opensuitemod/suitemod-php-runtime/tree/v1.0.0#try-the-development-image) |
+| [**Platform**](https://github.com/opensuitemod/suitemod-platform) | Compose Rust modules, manage roles and explain access across organizations. | [Run Administration](https://github.com/opensuitemod/suitemod-platform#try-the-web-application) |
+| [**UI · Admin**](https://github.com/opensuitemod/suitemod-ui/tree/main/packages/admin) | Build a React panel with application switching, a keyboard finder, record actions and notifications. | [Try the directory](https://github.com/opensuitemod/suitemod-ui/tree/main/packages/admin#run-the-demo) |
+| [**UI · Guidance**](https://github.com/opensuitemod/suitemod-ui/tree/main/packages/guidance) | Add a searchable Help Center, guided tours and release notes to an existing app. | [Follow a two-page tour](https://github.com/opensuitemod/suitemod-ui/tree/main/packages/guidance#run-a-tour) |
+| [**Quality**](https://github.com/opensuitemod/suitemod-quality) | Check Rust and frontend code in CI, trace forbidden dependencies and share offline HTML reports. | [See a failing check](https://github.com/opensuitemod/suitemod-quality#catch-a-dependency-that-tests-miss) |
 
-## Applications and modules in development
+## See a module in a working application
 
-We’re preparing **Accounting** and **School** for open-source release.
-Accounting can run independently. School handles enrollment, attendance
-and academic records.
+In the fictional equipment lending demo, a clerk checks out an item and the borrower receives a notification. Follow the same transaction through two accounts to see where the application handles lending and where Platform checks access.
 
-We’re also developing **School Accounting**, an optional module that connects
-tuition agreements and installment billing to Accounting.
+[![Equipment lending in Suitemod Platform Administration](https://raw.githubusercontent.com/opensuitemod/suitemod-platform/v0.1.0/applications/administration/docs/lending.png)](https://github.com/opensuitemod/suitemod-platform/blob/main/applications/administration/README.md#try-equipment-lending)
+
+[Run the lending demo](https://github.com/opensuitemod/suitemod-platform/blob/main/applications/administration/README.md#try-equipment-lending) · [Register your own application](https://github.com/opensuitemod/suitemod-platform/blob/main/docs/registration.md)
+
+## PHP and Filament
+
+[Filament Guidance](https://github.com/opensuitemod/suitemod-filament-guidance) · [PHP Quality](https://github.com/opensuitemod/suitemod-php-quality) · [PHP Runtime](https://github.com/opensuitemod/suitemod-php-runtime)
 
 ## Contribute
 
-[Read the contribution guide](https://github.com/opensuitemod/.github/blob/main/CONTRIBUTING.md)
-or open an issue in the relevant package with the smallest example that
-reproduces the problem. Use fictional data and
-[report security concerns privately](https://github.com/opensuitemod/.github/blob/main/SECURITY.md).
+[Read the contribution guide](https://github.com/opensuitemod/.github/blob/main/CONTRIBUTING.md) or open an issue in the relevant repository with a small, reproducible example. Use fictional data and [report security concerns privately](https://github.com/opensuitemod/.github/blob/main/SECURITY.md).

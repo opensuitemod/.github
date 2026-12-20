@@ -1,0 +1,84 @@
+name: Publish coverage badges
+on:
+  workflow_call:
+    inputs:
+      counts:
+        description: 'JSON object mapping a short scope label to [covered lines, total lines]'
+        required: true
+        type: string
+
+permissions:
+  contents: write
+concurrency:
+  group: publish-coverage
+  cancel-in-progress: false
+
+jobs:
+  badges:
+    if: github.event_name == 'push' && github.ref == 'refs/heads/main'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    steps:
+      # No checkout or execution of caller code in the job with write access.
+      - name: Render line coverage and link the source revision
+        shell: python
+        env:
+          COUNTS: ${{ inputs.counts }}
+        run: |
+          import json, os, re
+          from pathlib import Path
+
+          counts = json.loads(os.environ["COUNTS"])
+          if not isinstance(counts, dict) or not 1 <= len(counts) <= 20:
+              raise ValueError("Expected one or more coverage scopes")
+          url = f"https://github.com/{os.environ['GITHUB_REPOSITORY']}"
+          sha = os.environ["GITHUB_SHA"]
+          run = os.environ["GITHUB_RUN_ID"]
+          rows = ["# Line coverage", "", f"[Source {sha[:8]}]({url}/commit/{sha}) · [Workflow run]({url}/actions/runs/{run})",
+                  "", "| Scope | Covered | Total | Lines |", "| --- | ---: | ---: | ---: |"]
+          for scope, pair in counts.items():
+              if not re.fullmatch(r"[a-z][a-z0-9-]{0,30}", scope):
+                  raise ValueError("Invalid scope")
+              if not isinstance(pair, list) or len(pair) != 2 or not all(type(x) is int for x in pair):
+                  raise ValueError("Expected two integers")
+              covered, total = pair
+              if not 0 <= covered <= total or total == 0:
+                  raise ValueError("Missing or invalid coverage")
+              percent = f"{100 * covered / total:.1f}%"
+              label = scope.replace("-", " ") + " lines"
+              left = len(label) * 7 + 12
+              width = left + 57
+              title = f"{label}: {percent}"
+              svg = f"""<svg xmlns="http://www.w3.org/2000/svg" width="{width}" height="20" role="img" aria-label="{title}">
+          <title>{title}</title>
+          <rect width="{width}" height="20" rx="3" fill="#424951"/>
+          <path fill="#2456b3" d="M{left} 0h54q3 0 3 3v14q0 3-3 3h-54Z"/>
+          <g fill="white" text-anchor="middle" font-family="Verdana,DejaVu Sans,sans-serif" font-size="11">
+          <text x="{left/2}" y="14">{label}</text><text x="{left+28}" y="14">{percent}</text>
+          </g></svg>"""
+              Path(scope + ".svg").write_text(svg)
+              rows.append(f"| {label} | {covered} | {total} | {percent} |")
+          report = "\n".join(rows) + "\n"
+          Path("README.md").write_text(report)
+          Path(os.environ["GITHUB_STEP_SUMMARY"]).write_text(report)
+      - name: Publish only for the current main revision
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          git init -q -b coverage
+          git remote add origin "https://github.com/$GITHUB_REPOSITORY.git"
+          git config credential.helper '!gh auth git-credential'
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          if git ls-remote --exit-code origin refs/heads/coverage >/dev/null; then
+            git fetch --depth=1 origin refs/heads/coverage
+            git update-ref refs/heads/coverage FETCH_HEAD
+          fi
+          git add -A -- README.md '*.svg'
+          git commit -qm "Line coverage for $GITHUB_SHA" --allow-empty
+          current=$(gh api "repos/$GITHUB_REPOSITORY/commits/main" --jq .sha)
+          if [ "$current" = "$GITHUB_SHA" ]; then
+            git push origin HEAD:refs/heads/coverage
+          else
+            echo 'A newer change reached main. Skipping publication.'
+          fi
